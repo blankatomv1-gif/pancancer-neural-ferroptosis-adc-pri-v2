@@ -724,14 +724,30 @@ def run_pri_v2_bootstrap_audit():
         t3 = pos["TUBB3"].dropna().to_numpy()
         ab = pos["ABCB1"].dropna().to_numpy()
         t6 = pos["TUBB6"].dropna().to_numpy()
-        # Paired bootstrap on target-positive samples
-        pos_clean = pos[["TUBB3", "ABCB1", "TUBB6"]].dropna()
+        # Paired bootstrap on target-positive samples (matching recompute_32_cancer_adc_pri_v2.py:
+        # if an entire cohort lacks a column such as ABCB1 in LIHC, fill missing gene with 0.0 and flag transparently)
+        ab_missing_all = bool(pos["ABCB1"].notna().sum() == 0)
+        pos_boot = pos[["TUBB3", "ABCB1", "TUBB6"]].copy()
+        if ab_missing_all:
+            pos_boot["ABCB1"] = 0.0
+        pos_clean = pos_boot.dropna(subset=["TUBB3", "TUBB6", "ABCB1"])
         n_pos = len(pos_clean)
         pri2_arr = (pos_clean["TUBB3"].to_numpy() + pos_clean["ABCB1"].to_numpy()) / 2.0
         pri1_arr = (pos_clean["TUBB3"].to_numpy() + pos_clean["ABCB1"].to_numpy() + pos_clean["TUBB6"].to_numpy()) / 3.0
         b_pri2 = np.array([pri2_arr[rng.integers(0, n_pos, size=n_pos)].mean() for _ in range(1000)])
         b_pri1 = np.array([pri1_arr[rng.integers(0, n_pos, size=n_pos)].mean() for _ in range(1000)])
         b_diff = b_pri2 - b_pri1
+        trig_rule = (
+            "Radioligand/Topo-I stromal barrier (PRI_v2>=0.12 + FAP/STEAP1/IGF1R)" if "Radioligand" in str(row["optimal_payload_short_v2"])
+            else (
+                "TUBB3 >= 0.15 (ABCB1 N/A in LIHC; PRI_v2 imputed 0.0)" if ab_missing_all
+                else (
+                    "PRI_v2 >= 0.08" if row["PRI_v2_ABCB1_TUBB3"] >= 0.08
+                    else ("TUBB3 >= 0.15" if row["target_pos_TUBB3_z"] >= 0.15
+                    else ("ABCB1 >= 0.20" if row["target_pos_ABCB1_z"] >= 0.20 else "Dual-Sensitive"))
+                )
+            )
+        )
         boot_summary[sc] = {
             "n_target_pos": int(n_pos),
             "bispecific_pair": row["bispecific_pair"],
@@ -746,14 +762,7 @@ def run_pri_v2_bootstrap_audit():
             "TUBB6_z": round(float(row["target_pos_TUBB6_z_excluded_sensitivity_note"]), 3),
             "old_class": row["optimal_payload_short_v1_old"],
             "new_class": row["optimal_payload_short_v2"],
-            "trigger_rule": (
-                "Radioligand/Topo-I stromal barrier (PRI_v2>=0.12 + FAP/STEAP1/IGF1R)" if "Radioligand" in str(row["optimal_payload_short_v2"])
-                else (
-                    "PRI_v2 >= 0.08" if row["PRI_v2_ABCB1_TUBB3"] >= 0.08
-                    else ("TUBB3 >= 0.15" if row["target_pos_TUBB3_z"] >= 0.15
-                    else ("ABCB1 >= 0.20" if row["target_pos_ABCB1_z"] >= 0.20 else "Dual-Sensitive"))
-                )
-            ),
+            "trigger_rule": trig_rule,
         }
         if boot_summary[sc]["reclassified"]:
             bs = boot_summary[sc]

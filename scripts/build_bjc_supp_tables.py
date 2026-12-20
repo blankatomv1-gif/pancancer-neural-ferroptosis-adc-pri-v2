@@ -113,7 +113,7 @@ def main():
         ["", ""],
         ["WORKBOOK TABS", ""],
         ["Table_S1_32Cancer_PRI_v2", "Complete 32-cancer PRI_v2 (ABCB1 + TUBB3, TUBB6 purged) & exploratory bispecific OR-gate ADC routing atlas with 1,000-iteration bootstrap 95% CIs"],
-        ["Table_S2_Survival_Redline", "Full TCGA multivariable Cox hierarchy (+MKI67+Stroma+Immune, Schoenfeld PH, 27-cancer LOCO, time-partitioned), CPTAC, METABRIC, and TCGA purity/stroma split of TUBB3 vs TUBB6"],
+        ["Table_S2_Survival_Audit", "Full TCGA multivariable Cox hierarchy (+MKI67+Stroma+Immune, Schoenfeld PH, 27-cancer LOCO, time-partitioned), CPTAC, METABRIC, and TCGA purity/stroma split of TUBB3 vs TUBB6"],
         ["Table_S3_DepMap_CCLE", "Broad DepMap 24Q4 SRRM4/EMT/L1CAM -> GPX4 CRISPR sensitivity models, CCLE joint pharmacology, and head-to-head PRI_v2 vs PRI_v1 paired taxane-minus-Topo-I benchmarks"],
         ["Table_S4_CellGemma_VCT", "CellGemma-E4B 5-drug Mantel permutation & Wilcoxon calibration, TCGA RSL3 virtual clinical trial residuals, ADC payload escape tests, and K562 epistasis matrix"],
     ]
@@ -153,12 +153,12 @@ def main():
     )
 
     # -------------------------------------------------------------------------
-    # TAB 3: Table_S2_Survival_Redline
+    # TAB 3: Table_S2_Survival_Audit
     # -------------------------------------------------------------------------
-    ws_s2 = wb.create_sheet("Table_S2_Survival_Redline")
+    ws_s2 = wb.create_sheet("Table_S2_Survival_Audit")
     s2_headers = [
         "Cohort / Analysis Block", "Biomarker / Feature", "Model Specification", "n (Events)",
-        "HR or r", "95% CI / Range", "P-value", "Schoenfeld PH P", "Notes / Red-Line Verification"
+        "HR or r", "95% CI / Range", "P-value", "Schoenfeld PH P", "Verification Notes"
     ]
     s2_rows = [["PART A — TCGA Non-CNS Multivariable DSS Cox Hierarchy (27 Lineages, Schoenfeld PH & LOCO)", "", "", "", "", "", "", "", ""]]
     mv = red["tcga_redline"]["multivariable_cox_hierarchy"]

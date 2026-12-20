@@ -3701,26 +3701,26 @@
         "trigger_rule": "Dual-Sensitive"
       },
       "LIHC": {
-        "n_target_pos": 0,
+        "n_target_pos": 205,
         "bispecific_pair": "GPC3 x ROR1",
         "reclassified": false,
         "PRI_v2": 0.086,
         "PRI_v2_ci95": [
-          NaN,
-          NaN
+          0.018,
+          0.154
         ],
         "PRI_v1": 0.067,
-        "delta_v2_minus_v1": NaN,
+        "delta_v2_minus_v1": 0.018,
         "delta_ci95": [
-          NaN,
-          NaN
+          -0.079,
+          0.122
         ],
         "TUBB3_z": 0.172,
         "ABCB1_z": 0.0,
         "TUBB6_z": 0.031,
         "old_class": "Topo-I (DXd / SN-38) \u2014 MANDATORY SWITCH",
         "new_class": "Topo-I (DXd / SN-38) \u2014 MANDATORY SWITCH",
-        "trigger_rule": "PRI_v2 >= 0.08"
+        "trigger_rule": "TUBB3 >= 0.15 (ABCB1 N/A in LIHC; PRI_v2 imputed 0.0)"
       },
       "LUAD": {
         "n_target_pos": 301,
@@ -3728,14 +3728,14 @@
         "reclassified": false,
         "PRI_v2": 0.034,
         "PRI_v2_ci95": [
-          -0.04,
-          0.104
+          -0.043,
+          0.105
         ],
         "PRI_v1": 0.061,
         "delta_v2_minus_v1": -0.027,
         "delta_ci95": [
-          -0.129,
-          0.077
+          -0.13,
+          0.074
         ],
         "TUBB3_z": 0.138,
         "ABCB1_z": -0.07,
@@ -3750,14 +3750,14 @@
         "reclassified": false,
         "PRI_v2": 0.162,
         "PRI_v2_ci95": [
-          0.086,
-          0.24
+          0.092,
+          0.241
         ],
         "PRI_v1": 0.184,
         "delta_v2_minus_v1": -0.022,
         "delta_ci95": [
-          -0.116,
-          0.078
+          -0.112,
+          0.082
         ],
         "TUBB3_z": 0.247,
         "ABCB1_z": 0.077,
@@ -3772,14 +3772,14 @@
         "reclassified": false,
         "PRI_v2": -0.015,
         "PRI_v2_ci95": [
-          -0.182,
-          0.156
+          -0.186,
+          0.16
         ],
         "PRI_v1": 0.043,
         "delta_v2_minus_v1": -0.058,
         "delta_ci95": [
-          -0.312,
-          0.201
+          -0.316,
+          0.199
         ],
         "TUBB3_z": 0.293,
         "ABCB1_z": -0.323,
@@ -3794,14 +3794,14 @@
         "reclassified": true,
         "PRI_v2": 0.09,
         "PRI_v2_ci95": [
-          -0.011,
-          0.201
+          -0.019,
+          0.196
         ],
         "PRI_v1": 0.061,
         "delta_v2_minus_v1": 0.029,
         "delta_ci95": [
-          -0.115,
-          0.173
+          -0.114,
+          0.165
         ],
         "TUBB3_z": 0.146,
         "ABCB1_z": 0.033,
@@ -3816,14 +3816,14 @@
         "reclassified": false,
         "PRI_v2": -0.085,
         "PRI_v2_ci95": [
-          -0.205,
-          0.039
+          -0.213,
+          0.033
         ],
         "PRI_v1": -0.069,
         "delta_v2_minus_v1": -0.016,
         "delta_ci95": [
-          -0.189,
-          0.16
+          -0.185,
+          0.151
         ],
         "TUBB3_z": 0.325,
         "ABCB1_z": -0.494,
@@ -3838,14 +3838,14 @@
         "reclassified": false,
         "PRI_v2": -0.037,
         "PRI_v2_ci95": [
-          -0.161,
-          0.075
+          -0.154,
+          0.079
         ],
         "PRI_v1": 0.069,
         "delta_v2_minus_v1": -0.106,
         "delta_ci95": [
-          -0.26,
-          0.06
+          -0.264,
+          0.05
         ],
         "TUBB3_z": 0.19,
         "ABCB1_z": -0.263,
@@ -3860,14 +3860,14 @@
         "reclassified": false,
         "PRI_v2": 0.211,
         "PRI_v2_ci95": [
-          0.139,
-          0.289
+          0.141,
+          0.285
         ],
         "PRI_v1": 0.139,
         "delta_v2_minus_v1": 0.072,
         "delta_ci95": [
-          -0.032,
-          0.179
+          -0.034,
+          0.176
         ],
         "TUBB3_z": 0.208,
         "ABCB1_z": 0.213,
@@ -3882,14 +3882,14 @@
         "reclassified": true,
         "PRI_v2": 0.047,
         "PRI_v2_ci95": [
-          -0.058,
-          0.15
+          -0.048,
+          0.141
         ],
         "PRI_v1": 0.085,
         "delta_v2_minus_v1": -0.038,
         "delta_ci95": [
-          -0.173,
-          0.09
+          -0.156,
+          0.089
         ],
         "TUBB3_z": 0.073,
         "ABCB1_z": 0.021,
@@ -3904,14 +3904,14 @@
         "reclassified": true,
         "PRI_v2": -0.096,
         "PRI_v2_ci95": [
-          -0.178,
-          -0.014
+          -0.181,
+          -0.015
         ],
         "PRI_v1": -0.004,
         "delta_v2_minus_v1": -0.092,
         "delta_ci95": [
-          -0.207,
-          0.023
+          -0.202,
+          0.017
         ],
         "TUBB3_z": 0.134,
         "ABCB1_z": -0.327,
@@ -3926,14 +3926,14 @@
         "reclassified": false,
         "PRI_v2": 0.164,
         "PRI_v2_ci95": [
-          0.082,
+          0.083,
           0.242
         ],
         "PRI_v1": 0.222,
         "delta_v2_minus_v1": -0.058,
         "delta_ci95": [
-          -0.169,
-          0.055
+          -0.163,
+          0.064
         ],
         "TUBB3_z": 0.121,
         "ABCB1_z": 0.207,
@@ -3948,14 +3948,14 @@
         "reclassified": true,
         "PRI_v2": -0.301,
         "PRI_v2_ci95": [
-          -0.464,
-          -0.158
+          -0.47,
+          -0.141
         ],
         "PRI_v1": -0.056,
         "delta_v2_minus_v1": -0.245,
         "delta_ci95": [
-          -0.447,
-          -0.06
+          -0.454,
+          -0.046
         ],
         "TUBB3_z": -0.463,
         "ABCB1_z": -0.139,
@@ -3970,14 +3970,14 @@
         "reclassified": false,
         "PRI_v2": 0.148,
         "PRI_v2_ci95": [
-          0.078,
-          0.22
+          0.072,
+          0.222
         ],
         "PRI_v1": 0.192,
         "delta_v2_minus_v1": -0.044,
         "delta_ci95": [
-          -0.149,
-          0.062
+          -0.143,
+          0.059
         ],
         "TUBB3_z": 0.441,
         "ABCB1_z": -0.145,
@@ -3992,14 +3992,14 @@
         "reclassified": false,
         "PRI_v2": 0.071,
         "PRI_v2_ci95": [
-          -0.072,
-          0.234
+          -0.076,
+          0.218
         ],
         "PRI_v1": 0.062,
         "delta_v2_minus_v1": 0.01,
         "delta_ci95": [
-          -0.173,
-          0.195
+          -0.181,
+          0.199
         ],
         "TUBB3_z": -0.098,
         "ABCB1_z": 0.241,
@@ -4014,14 +4014,14 @@
         "reclassified": false,
         "PRI_v2": -0.006,
         "PRI_v2_ci95": [
-          -0.085,
-          0.067
+          -0.086,
+          0.07
         ],
         "PRI_v1": 0.046,
         "delta_v2_minus_v1": -0.051,
         "delta_ci95": [
           -0.154,
-          0.052
+          0.056
         ],
         "TUBB3_z": 0.074,
         "ABCB1_z": -0.085,
@@ -4036,14 +4036,14 @@
         "reclassified": true,
         "PRI_v2": 0.019,
         "PRI_v2_ci95": [
-          -0.222,
-          0.273
+          -0.235,
+          0.255
         ],
         "PRI_v1": 0.092,
         "delta_v2_minus_v1": -0.073,
         "delta_ci95": [
-          -0.378,
-          0.222
+          -0.375,
+          0.226
         ],
         "TUBB3_z": -0.1,
         "ABCB1_z": 0.139,
@@ -4058,14 +4058,14 @@
         "reclassified": false,
         "PRI_v2": 0.227,
         "PRI_v2_ci95": [
-          0.002,
-          0.473
+          0.003,
+          0.474
         ],
         "PRI_v1": 0.158,
         "delta_v2_minus_v1": 0.07,
         "delta_ci95": [
-          -0.23,
-          0.397
+          -0.248,
+          0.373
         ],
         "TUBB3_z": 0.261,
         "ABCB1_z": 0.194,
