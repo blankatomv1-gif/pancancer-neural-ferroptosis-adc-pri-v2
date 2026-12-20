@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software or summary data, please cite the accompanying manuscript."
+title: "Divergent neuroendocrine ferroptosis addiction and TUBB3/ABCB1-guided antibody-drug conjugate payload switching across 32 human cancers"
+type: software
+authors:
+  - family-names: Panda
+    given-names: Om D.
+    affiliation: "Rutgers Robert Wood Johnson Medical School, Rutgers, The State University of New Jersey"
+    email: odp9@rwjms.rutgers.edu
+version: 1.0.0
+date-released: 2026-12-20
+license: MIT
+repository-code: "https://github.com/blankatomv1-gif/pancancer-neural-ferroptosis-adc-pri-v2"
